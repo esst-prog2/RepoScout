@@ -123,6 +123,7 @@ RepoScout also has a web page that does the same search in your browser and adds
 
 - **https://esst-prog2.github.io/RepoScout/** is the promo page: what RepoScout is for, who it is for, and how to try it.
 - **https://esst-prog2.github.io/RepoScout/app/** is the search page itself.
+- **https://esst-prog2.github.io/RepoScout/slides/** is the five-minute demo talk (reveal.js; arrow keys to move, `F` for full screen, `S` for the speaker notes).
 
 The site is republished automatically after every change to the `main` branch, once all the tests pass.
 

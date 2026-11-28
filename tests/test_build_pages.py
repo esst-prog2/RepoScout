@@ -186,7 +186,9 @@ def test_real_site_has_no_personal_data_and_no_original_table_screenshot(real_si
         if rel.endswith((".html", ".css", ".js", ".txt", ".md", ".json")):
             text = (real_site / rel).read_text(encoding="utf-8", errors="replace")
             assert not email.search(text), rel
-            assert not re.search(r"[A-Za-z]:\\|/home/|/Users/", text), rel
+            # The build's own rule (a drive letter at the start of a word), so code such as
+            # "protocol:\/\/" inside a vendored library isn't mistaken for a Windows path.
+            assert not build_pages.LOCAL_PATH_RE.search(text), rel
 
 
 def _promo_text(real_site) -> str:
@@ -262,3 +264,67 @@ def test_promo_explainer_video_is_published_silent_and_small(real_site):
     video = real_site / "video" / "reposcout-explainer.mp4"
     assert video.is_file() and (real_site / "video" / "poster.jpg").is_file()
     assert video.stat().st_size < 5_000_000  # the page stays light
+
+
+# --- the demo slides (openspec/changes/presentation-slides) -------------------
+
+SLIDE_HEADINGS = ("For whom, and why", "The demo", "Why it works", "What I learned", "What's next")
+
+
+def _slides_html(real_site):
+    return (real_site / "slides" / "index.html").read_text(encoding="utf-8")
+
+
+def _slides(html):
+    body = html.split('<div class="slides">', 1)[1]
+    return re.findall(r"<section\b.*?</section>", body, flags=re.S)
+
+
+def test_slides_are_five_in_the_course_order_then_the_link(real_site):
+    slides = _slides(_slides_html(real_site))
+    assert len(slides) == 6
+    for slide, heading in zip(slides, SLIDE_HEADINGS):
+        assert heading in _promo_text_of(slide), heading
+    closing = _promo_text_of(slides[5])
+    assert "esst-prog2.github.io/RepoScout/" in closing
+    assert "esst-prog2.github.io/RepoScout/app/" in closing
+
+
+def _promo_text_of(fragment):
+    fragment = re.sub(r"<aside\b.*?</aside>", " ", fragment, flags=re.S)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", fragment)).replace("&#39;", "'").replace("&rsquo;", "'")
+
+
+def test_slides_load_only_files_from_the_site(real_site):
+    html = _slides_html(real_site)
+    refs = re.findall(r'<(?:script|link|img)\b[^>]*(?:src|href)="([^"]+)"', html)
+    assert refs
+    for ref in refs:
+        assert not ref.startswith(("http:", "https:", "//")), ref
+        path = (real_site / "slides" / ref.split("?")[0]).resolve()
+        assert path.is_file(), ref
+    assert "@import" not in html and "fonts.googleapis" not in html
+
+
+def test_slides_every_content_slide_has_speaker_notes(real_site):
+    for slide in _slides(_slides_html(real_site))[:5]:
+        assert '<aside class="notes">' in slide
+
+
+def test_slides_numbers_match_their_sources(real_site):
+    text = _promo_text_of(_slides_html(real_site))
+    readme = (REPO / "README.md").read_text(encoding="utf-8")
+    for number in ("14,067", "10 active", "37 of 50", "0 active"):
+        assert number in text and number in readme, number
+    # "5 of 50": recomputed from the spike's CSV with RepoScout's own bucketing rule.
+    import csv
+    from datetime import datetime
+    from reposcout.bucketing import classify_bucket
+    rows = list(csv.DictReader(open(REPO / "spike" / "pushed_at_drift.csv", encoding="utf-8")))
+    flips = sum(
+        classify_bucket(datetime.fromisoformat(r["pushed_at"]), now=datetime.fromisoformat(r["fetched_at"]))
+        != classify_bucket(datetime.fromisoformat(r["real_last_commit"]), now=datetime.fromisoformat(r["fetched_at"]))
+        for r in rows
+    )
+    assert (flips, len(rows)) == (5, 50)
+    assert "5 of 50" in text

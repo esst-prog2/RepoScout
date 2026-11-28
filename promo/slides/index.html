@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepoScout: the five-minute demo</title>
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <style>
+    /* RepoScout's own look (DESIGN.md): oxblood band, paper ground, Archivo, trace red for
+       "active" and for the one thing to look at. No reveal.js theme is loaded. */
+    @font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+      src: url(../app/vendor/fonts/archivo-latin-wdth-normal.woff2) format("woff2"); }
+    @font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+      src: url(../app/vendor/fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2");
+      unicode-range: U+0100-024F, U+1E00-1EFF; }
+    :root {
+      --paper: #fdfafa; --sheet: #ffffff; --ink: #24161a; --ink-soft: #6a5357; --rule: #ecdcdc;
+      --band: #3a0d17; --band-text: #fbeef0; --band-soft: #e3bfc5; --printout: #9a5562;
+      --active: #b3122e; --slowing: #8a5000; --stale: #4f5359; --tint: #fdf1f3;
+    }
+    html, body, .reveal-viewport { background: var(--paper); }
+    .reveal { font-family: "Archivo", system-ui, sans-serif; color: var(--ink); font-size: 30px; }
+    .reveal .slides { text-align: left; }
+    .reveal .slides section { height: 720px; padding: 0; box-sizing: border-box; line-height: 1.3; }
+    .reveal h2 { margin: 0; padding: 26px 56px 20px; background: var(--band); color: var(--band-text);
+      font-size: 34px; font-weight: 800; font-stretch: 78%; letter-spacing: -0.01em; }
+    .reveal h2 .no { color: var(--band-soft); font-weight: 600; margin-right: 14px; }
+    .body { padding: 34px 56px 0; }
+    .reveal .big { margin: 0; font-size: 92px; font-weight: 800; font-stretch: 75%; line-height: 0.98; letter-spacing: -0.015em; }
+    .reveal .lead { margin: 26px 0 0; font-size: 34px; color: var(--ink-soft); }
+    .reveal .label { margin: 0; font-size: 26px; font-weight: 650; font-stretch: 87%; color: var(--printout); }
+    .hot { color: var(--active); }
+    .shot { display: block; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); }
+    .row { display: flex; gap: 32px; align-items: flex-start; }
+
+    /* 1 */
+    .reveal .promise { margin: 120px 0 0; max-width: 1020px; line-height: 1.35; padding-top: 18px; border-top: 2px solid var(--rule); font-size: 34px; }
+
+    /* 2 */
+    .demo-main { width: 640px; }
+    .demo-side { width: 520px; display: grid; gap: 14px; }
+    .demo-side .shot { width: 520px; }
+    .reveal .verdict { font-size: 26px; font-weight: 700; font-stretch: 85%; margin: 8px 0 0; line-height: 1.2; }
+
+    /* 3 */
+    .fixture { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 26px; align-items: center; margin-top: 8px; }
+    .box { border: 2px solid var(--ink); border-radius: 8px; padding: 18px 20px; background: var(--sheet); font-size: 28px; font-weight: 700; font-stretch: 87%; }
+    .box small { display: block; font-size: 22px; font-weight: 500; color: var(--ink-soft); margin-top: 4px; }
+    .box.center { border-color: var(--active); }
+    .box code { font-family: ui-monospace, Consolas, monospace; font-size: 19px; font-weight: 400; display: block; margin-top: 10px; color: var(--ink); line-height: 1.45; }
+    .arrow { text-align: center; font-size: 26px; color: var(--ink-soft); }
+    .red { margin-top: 34px; display: flex; gap: 22px; }
+    .red div { flex: 1; padding: 14px 18px; border-left: 6px solid var(--active); background: var(--tint); font-size: 27px; }
+    .red b { color: var(--active); }
+
+    /* 4 */
+    .timeline { position: relative; height: 230px; margin: 64px 0 0; }
+    .axis { position: absolute; left: 0; right: 0; top: 120px; height: 3px; background: var(--ink); }
+    .zone { position: absolute; top: 60px; height: 63px; background: var(--tint); border-left: 2px dashed var(--active); }
+    .zone span { position: absolute; top: -34px; left: 8px; font-size: 22px; font-weight: 650; color: var(--active); white-space: nowrap; }
+    .mark { position: absolute; top: 108px; width: 0; }
+    .mark i { position: absolute; left: -12px; top: 0; width: 24px; height: 24px; border-radius: 50%; }
+    .mark b { position: absolute; top: 40px; left: -90px; width: 180px; text-align: center; font-size: 24px; line-height: 1.2; }
+    .reveal .take { margin: 40px 0 0; font-size: 34px; }
+    .take .then { display: block; margin-top: 14px; font-size: 27px; color: var(--ink-soft); }
+
+    /* 5 */
+    .next { margin-top: 10px; display: grid; gap: 22px; }
+    .next div { padding: 18px 22px; border-top: 2px solid var(--rule); font-size: 34px; font-weight: 700; font-stretch: 85%; }
+    .next small { display: block; font-size: 25px; font-weight: 500; font-stretch: 100%; color: var(--ink-soft); margin-top: 4px; }
+
+    /* closing */
+    .closing { background: var(--band); color: var(--band-text); }
+    .reveal .closing .big { color: var(--band-text); padding: 130px 56px 0; font-size: 96px; }
+    .links { padding: 56px 56px 0; font-size: 36px; display: grid; gap: 16px; }
+    .links span { color: var(--band-soft); font-size: 26px; display: block; }
+    .reveal .progress { color: var(--active); }
+    .reveal .slide-number { background: transparent; color: var(--printout); font-family: "Archivo", sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <section>
+        <h2><span class="no">1</span>For whom, and why</h2>
+        <div class="body">
+          <p class="big">Is your idea's corner<br>of GitHub alive?</p>
+          <p class="lead">For people about to start a side, course or work project.</p>
+          <p class="promise">In five minutes: how <b class="hot">one search</b> answers that question, and why you can trust the answer.</p>
+        </div>
+        <aside class="notes">
+          Before you build something, you want to know: is anyone still working on this idea, or is it a graveyard?
+          On GitHub that means an afternoon of clicking through repositories.
+          Promise: by the end you'll know how one search answers it, and why you can trust the answer.
+        </aside>
+      </section>
+
+      <section>
+        <h2><span class="no">2</span>The demo: a real run, 26 October 2026</h2>
+        <div class="body row">
+          <div class="demo-main">
+            <img class="shot" src="../img/result-verdict-strip.png" width="640" height="332"
+              alt="RepoScout result for project management software: 14,067 matching repos, the 50 best-matching, 10 active, on the heartbeat strip.">
+            <p class="label" style="margin-top:14px; line-height:1.25">project management software: 14,067 repos → the 50 best → <span class="hot">10 active</span></p>
+          </div>
+          <div class="demo-side">
+            <div>
+              <img class="shot" src="../img/lead-mcp-server.png" width="520" height="166" alt="Heartbeat strip for mcp server: most dots in the active zone.">
+              <p class="verdict">mcp server: <span class="hot">37 of 50 active</span>, the trace keeps beating</p>
+            </div>
+            <div>
+              <img class="shot" src="../img/lead-angularjs-directive.png" width="520" height="166" alt="Heartbeat strip for angularjs directive: no dots in the active zone, the trace is flat.">
+              <p class="verdict">angularjs directive: <span style="color:var(--stale)">0 active</span>, a flatline</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          A real search from 26 October: "project management software". GitHub has 14,067 matching repos;
+          RepoScout takes the 50 best matches and gives one sentence: 10 of them are active.
+          Each dot is a repo: further right means pushed more recently, bigger means more stars.
+          Two more searches for contrast: mcp server is alive, 37 of 50 active; angularjs directive is a graveyard, 0 active.
+          One search, one sentence: alive or not. It also downloads the table as a CSV, and runs as a Python command.
+        </aside>
+      </section>
+
+      <section>
+        <h2><span class="no">3</span>Why it works: one set of answers, two programs</h2>
+        <div class="body">
+          <div class="fixture">
+            <div class="box">Python CLI<small>checked by pytest</small></div>
+            <div class="box center">tests/fixtures/rules.json<small>the answers, written down once</small>
+              <code>2026-07-28 → "active"<br>2026-07-27 → "slowing"</code></div>
+            <div class="box">Website<small>checked by node --test</small></div>
+          </div>
+          <div class="red">
+            <div>Rule changed in the <b>website only</b> → <b>5</b> JavaScript tests red</div>
+            <div>Rule changed in <b>Python only</b> → <b>3</b> Python tests red</div>
+          </div>
+          <p class="take">The page can't quietly disagree with the command line.</p>
+        </div>
+        <aside class="notes">
+          RepoScout exists twice: a Python command line and a web page. The danger is that they slowly drift apart.
+          So the rules (which repo is active, the verdict sentence, the file name) are written down once, in one test file,
+          and both programs are tested against it. For example the 90-day boundary: 28 July is active, 27 July is slowing.
+          To check that the check works, I broke one rule on one side only: the other side's tests went red.
+          The broken change was never committed. That is how I know the agent didn't quietly change a rule.
+        </aside>
+      </section>
+
+      <section>
+        <h2><span class="no">4</span>What I learned: "pushed" is not "last commit"</h2>
+        <div class="body">
+          <p class="label">One real repository (…/Compose-Expense), as RepoScout saw it on 3 October 2026:</p>
+          <div class="timeline">
+            <div class="zone" style="left:450px; right:0"><span>active = last 90 days</span></div>
+            <div class="axis"></div>
+            <div class="mark" style="left:145px"><i style="background:var(--slowing)"></i><b>last commit<br>5 May → slowing</b></div>
+            <div class="mark" style="left:850px"><i style="background:var(--active)"></i><b>pushed<br>23 Sep → active</b></div>
+          </div>
+          <p class="take">I measured 50 repos: <b class="hot">5 of 50</b> changed group.
+            <span class="then">So the column became "Last Push", and the page states the limit.</span></p>
+        </div>
+        <aside class="notes">
+          RepoScout uses GitHub's "pushed at" time, because it comes free with the search: one request instead of 51.
+          I assumed it was the last commit. It isn't: a push to another branch or a tag also counts.
+          This repository looks active by push time, but its last real commit was in May.
+          So I measured it on 50 real repositories: 5 of 50 land in a different group. The data and the script are in the repository.
+          It changed the product: the column is now called Last Push, and the limit is written on the page.
+        </aside>
+      </section>
+
+      <section>
+        <h2><span class="no">5</span>What's next</h2>
+        <div class="body next">
+          <div>Dated reports<small>keep each search as a snapshot, so a topic can be followed over time</small></div>
+          <div>An optional real-commit check<small>for the 5 of 50: slower, so only when asked</small></div>
+          <div>Every dependency locked<small>so a fresh install is exactly the tested one</small></div>
+        </div>
+        <aside class="notes">
+          Three things, all already written down as open issues in the repository.
+          Dated reports, so you can watch a topic over time instead of one snapshot.
+          An optional check of the real last commit, for the 5 of 50 problem; it costs one request per repo, so it should be opt-in.
+          And locking every indirect dependency, so a fresh install matches the tested one exactly.
+        </aside>
+      </section>
+
+      <section class="closing">
+        <p class="big">One search.<br>One sentence: alive or not.</p>
+        <div class="links">
+          <div>esst-prog2.github.io/RepoScout/<span>what it is, how to try it</span></div>
+          <div>esst-prog2.github.io/RepoScout/app/<span>the search itself, no sign-in</span></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script src="vendor/reveal/reveal.js"></script>
+  <script src="vendor/reveal/plugin/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280, height: 720, margin: 0, center: false,
+      hash: true, controls: true, progress: true, slideNumber: "c/t",
+      transition: "none", backgroundTransition: "none",
+      plugins: [RevealNotes]
+    });
+  </script>
+</body>
+</html>
