@@ -835,3 +835,7 @@ Branch `slides-speaker-notes` from `main` (after PR #21, the archive). Replaced 
 ## 2026-11-28 (later) — Slides 3 and 5 simplified
 
 Same branch `slides-speaker-notes`. The user found slides 3 and 5 (and their speech) too specific and not explanatory enough. Slide 3: "Why it works: one answer key, two programs", a plain lead line, Command line (Python) → answer key ← Website (JavaScript), `tests/fixtures/rules.json` as a caption (the spec requires the fixture to be shown), the 90-day rule as "updated 89 days ago → active / 90 days ago → slowing", one "test of the test" box with the 5/3 numbers as a small line. Slide 5: each item has a "today's limit →" caption above it. Notes for both rewritten in plain language (exam + answer key comparison on 3). Checked at 1280×720 in gstack browse. Headings still match the spec's order. 215 pytest + 66 node tests pass.
+
+## 2026-11-28 (later) — Slide 1 explains the name
+
+Same branch. The user wanted the name and its meaning at the start and fewer new words overall. Slide 1 gets one line, "RepoScout = repo, a project on GitHub + scout, who goes ahead and reports back" (`.name`), between the audience line and the promise; its notes explain the name, which also defines "repo" once for the rest of the talk. Slide 4's notes drop "side branch" for plain words. Checked at 1280×720 (needed a fresh URL in gstack browse because of a cached page). 215 pytest + 66 node tests pass.
