@@ -90,9 +90,11 @@
           <p class="promise">In five minutes: how <b class="hot">one search</b> answers that question, and why you can trust the answer.</p>
         </div>
         <aside class="notes">
-          Before you build something, you want to know: is anyone still working on this idea, or is it a graveyard?
-          On GitHub that means an afternoon of clicking through repositories.
-          Promise: by the end you'll know how one search answers it, and why you can trust the answer.
+          <p>Imagine you have an idea for a project: an expense tracker, a tool for managers, anything.
+          Before you spend weeks on it, you'd like to know: is anyone still working on this?
+          Are there active projects you could join or learn from, or is the topic full of abandoned ones?</p>
+          <p>On GitHub, finding that out means an afternoon of opening repositories one by one.</p>
+          <p><b>Promise:</b> in five minutes you'll know how <b>one search</b> answers that question, and why you can trust the answer.</p>
         </aside>
       </section>
 
@@ -116,11 +118,17 @@
           </div>
         </div>
         <aside class="notes">
-          A real search from 26 October: "project management software". GitHub has 14,067 matching repos;
-          RepoScout takes the 50 best matches and gives one sentence: 10 of them are active.
-          Each dot is a repo: further right means pushed more recently, bigger means more stars.
-          Two more searches for contrast: mcp server is alive, 37 of 50 active; angularjs directive is a graveyard, 0 active.
-          One search, one sentence: alive or not. It also downloads the table as a CSV, and runs as a Python command.
+          <p>This is a real search I ran on 26 October: "project management software".
+          GitHub finds over fourteen thousand matching repositories.
+          RepoScout takes the fifty that match best, looks at when each one was last updated,
+          and answers in one sentence: ten of these fifty are still active.</p>
+          <p>The chart is the "heartbeat strip". Every dot is a repository: the further right, the more recently
+          someone worked on it; the bigger, the more popular. The line at the bottom spikes wherever work happened.</p>
+          <p>On the right, two more searches show the difference. MCP servers ("em-see-pee") are a brand-new topic:
+          37 of 50 active, and the line keeps beating. AngularJS ("ANG-gyuh-ler jay-ess") directives belong to an old framework:
+          zero active, the line is flat.</p>
+          <p>That's the whole idea: <b>one search, one sentence, alive or not.</b>
+          You can also download the list as a spreadsheet, and the same tool runs as a command-line program.</p>
         </aside>
       </section>
 
@@ -140,11 +148,13 @@
           <p class="take">The page can't quietly disagree with the command line.</p>
         </div>
         <aside class="notes">
-          RepoScout exists twice: a Python command line and a web page. The danger is that they slowly drift apart.
-          So the rules (which repo is active, the verdict sentence, the file name) are written down once, in one test file,
-          and both programs are tested against it. For example the 90-day boundary: 28 July is active, 27 July is slowing.
-          To check that the check works, I broke one rule on one side only: the other side's tests went red.
-          The broken change was never committed. That is how I know the agent didn't quietly change a rule.
+          <p>RepoScout exists twice: a Python program and a web page. The danger with two versions is that
+          they slowly start to disagree, especially when an AI writes much of the code.</p>
+          <p>So I wrote the rules down once, as examples with the right answers, and both versions are tested
+          against the same examples. For instance, the 90-day line: a project updated 89 days ago counts as active,
+          one updated 90 days ago doesn't.</p>
+          <p>To check the safety net itself, I broke a rule on purpose in only one version,
+          and the tests turned red straight away. So I don't have to trust that the two agree. I can prove it.</p>
         </aside>
       </section>
 
@@ -162,11 +172,12 @@
             <span class="then">So the column became "Last Push", and the page states the limit.</span></p>
         </div>
         <aside class="notes">
-          RepoScout uses GitHub's "pushed at" time, because it comes free with the search: one request instead of 51.
-          I assumed it was the last commit. It isn't: a push to another branch or a tag also counts.
-          This repository looks active by push time, but its last real commit was in May.
-          So I measured it on 50 real repositories: 5 of 50 land in a different group. The data and the script are in the repository.
-          It changed the product: the column is now called Last Push, and the limit is written on the page.
+          <p>I believed GitHub's "last pushed" date meant "last change to the code".
+          It doesn't: a push to a side branch also counts.
+          This project looks active by that date, September, but its real last change was in May.</p>
+          <p>So I measured it on fifty real repositories: five of them landed in the wrong group.</p>
+          <p>That changed the product: the column is now honestly called "Last Push", and the page says that this is a limit.</p>
+          <p>The lesson for me: check the assumption your whole tool rests on, with real data, early.</p>
         </aside>
       </section>
 
@@ -178,10 +189,11 @@
           <div>Every dependency locked<small>so a fresh install is exactly the tested one</small></div>
         </div>
         <aside class="notes">
-          Three things, all already written down as open issues in the repository.
-          Dated reports, so you can watch a topic over time instead of one snapshot.
-          An optional check of the real last commit, for the 5 of 50 problem; it costs one request per repo, so it should be opt-in.
-          And locking every indirect dependency, so a fresh install matches the tested one exactly.
+          <p>Three next steps.</p>
+          <p>First, keep every search with its date, so you can watch a topic grow or die over months.</p>
+          <p>Second, an optional exact check of the real last change, for those five-in-fifty cases;
+          it's slower, so you'd switch it on only when you need it.</p>
+          <p>Third, lock every software package RepoScout depends on, so every installation is exactly the one I tested.</p>
         </aside>
       </section>
 
@@ -191,6 +203,10 @@
           <div>esst-prog2.github.io/RepoScout/<span>what it is, how to try it</span></div>
           <div>esst-prog2.github.io/RepoScout/app/<span>the search itself, no sign-in</span></div>
         </div>
+        <aside class="notes">
+          <p>So, one more time: <b>one search, one sentence: is this corner of GitHub alive or not?</b></p>
+          <p>You can try it right now at the address on the screen. No sign-in, no setup. Thank you!</p>
+        </aside>
       </section>
 
     </div>
