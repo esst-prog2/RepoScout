@@ -827,3 +827,7 @@ Session 10 task: five slides, five minutes (for whom/why; demo from a real run; 
 ## 2026-11-28 (later) — Slides live; `presentation-slides` archived
 
 PR (`slides`) merged; Pages run succeeded (`2477990`). Live check of `/slides/`: 6 slides, Archivo loads, 3 images load, arrow keys reach the closing slide, `reveal.css?v=2477990`. Task 4.2 done (6/6). Archived on branch `archive-slides`: new main spec `openspec/specs/presentation-slides/spec.md` (4 requirements) from the ADDED requirements; `pages-publishing` "Published layout" replaced by the MODIFIED version (adds `slides/` and the "Slides address" scenario); `openspec validate --specs --strict` 7/7. Moved to `openspec/changes/archive/2026-11-28-presentation-slides/`. No active changes. Submitted address: esst-prog2.github.io/RepoScout/slides/.
+
+## 2026-11-28 (later) — Slides: full speaker notes
+
+Branch `slides-speaker-notes` from `main` (after PR #21, the archive). Replaced every `<aside class="notes">` in `promo/slides/index.html` with the full talk script (paragraphs; promise on slide 1; "one search, one sentence, alive or not" on slides 1, 2 and the closing slide, which now has notes too; pronunciation hints for MCP and AngularJS on slide 2). Public wording only, since notes are part of the published page. Checked in gstack browse on the built site: `Reveal.getSlideNotes()` returns notes for all 6 slides, every `aside.notes` has `display: none` on the slides. No spec change needed (the spec asks for notes on every content slide). 215 pytest + 66 node tests pass.
