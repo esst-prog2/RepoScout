@@ -16,4 +16,4 @@
 ## 4. Docs and log
 
 - [x] 4.1 `docs/USER_MANUAL.md`: one line with the slides' address. `PROCESS.md` row, `AGENTS.md` entry.
-- [ ] 4.2 Push the branch for the user's PR; after the merge, open the live address and confirm it works.
+- [x] 4.2 Push the branch for the user's PR; after the merge, open the live address and confirm it works.
