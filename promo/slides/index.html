@@ -34,7 +34,10 @@
     .row { display: flex; gap: 32px; align-items: flex-start; }
 
     /* 1 */
-    .reveal .promise { margin: 120px 0 0; max-width: 1020px; line-height: 1.35; padding-top: 18px; border-top: 2px solid var(--rule); font-size: 34px; }
+    .reveal .name { margin: 44px 0 0; font-size: 30px; color: var(--ink-soft); }
+    .reveal .name b { color: var(--ink); font-weight: 750; }
+    .reveal .name b:first-child { color: var(--active); }
+    .reveal .promise { margin: 44px 0 0; max-width: 1020px; line-height: 1.35; padding-top: 18px; border-top: 2px solid var(--rule); font-size: 34px; }
 
     /* 2 */
     .demo-main { width: 640px; }
@@ -43,12 +46,15 @@
     .reveal .verdict { font-size: 26px; font-weight: 700; font-stretch: 85%; margin: 8px 0 0; line-height: 1.2; }
 
     /* 3 */
-    .fixture { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 26px; align-items: center; margin-top: 8px; }
+    .fixture { display: grid; grid-template-columns: 1fr auto 1.4fr auto 1fr; gap: 16px; align-items: center; margin-top: 26px; }
+    .box .qa { display: block; margin-top: 12px; font-size: 23px; font-weight: 500; line-height: 1.45; color: var(--ink); }
+    .box .slow { color: var(--slowing); }
+    .red small { display: block; margin-top: 6px; font-size: 21px; color: var(--ink-soft); }
     .box { border: 2px solid var(--ink); border-radius: 8px; padding: 18px 20px; background: var(--sheet); font-size: 28px; font-weight: 700; font-stretch: 87%; }
     .box small { display: block; font-size: 22px; font-weight: 500; color: var(--ink-soft); margin-top: 4px; }
     .box.center { border-color: var(--active); }
     .box code { font-family: ui-monospace, Consolas, monospace; font-size: 19px; font-weight: 400; display: block; margin-top: 10px; color: var(--ink); line-height: 1.45; }
-    .arrow { text-align: center; font-size: 26px; color: var(--ink-soft); }
+    .arrow { text-align: center; font-size: 19px; line-height: 1.15; color: var(--ink-soft); }
     .red { margin-top: 34px; display: flex; gap: 22px; }
     .red div { flex: 1; padding: 14px 18px; border-left: 6px solid var(--active); background: var(--tint); font-size: 27px; }
     .red b { color: var(--active); }
@@ -65,8 +71,9 @@
     .take .then { display: block; margin-top: 14px; font-size: 27px; color: var(--ink-soft); }
 
     /* 5 */
-    .next { margin-top: 10px; display: grid; gap: 22px; }
-    .next div { padding: 18px 22px; border-top: 2px solid var(--rule); font-size: 34px; font-weight: 700; font-stretch: 85%; }
+    .next { margin-top: 0; display: grid; gap: 14px; }
+    .next div { padding: 14px 22px; border-top: 2px solid var(--rule); font-size: 34px; font-weight: 700; font-stretch: 85%; }
+    .next .was { display: block; font-size: 21px; font-weight: 600; color: var(--printout); margin-bottom: 2px; }
     .next small { display: block; font-size: 25px; font-weight: 500; font-stretch: 100%; color: var(--ink-soft); margin-top: 4px; }
 
     /* closing */
@@ -87,13 +94,18 @@
         <div class="body">
           <p class="big">Is your idea's corner<br>of GitHub alive?</p>
           <p class="lead">For people about to start a side, course or work project.</p>
+          <p class="name"><b>RepoScout</b> = <b>repo</b>, a project on GitHub + <b>scout</b>, who goes ahead and reports back</p>
           <p class="promise">In five minutes: how <b class="hot">one search</b> answers that question, and why you can trust the answer.</p>
         </div>
         <aside class="notes">
           <p>Imagine you have an idea for a project: an expense tracker, a tool for managers, anything.
           Before you spend weeks on it, you'd like to know: is anyone still working on this?
           Are there active projects you could join or learn from, or is the topic full of abandoned ones?</p>
-          <p>On GitHub, finding that out means an afternoon of opening repositories one by one.</p>
+          <p>On GitHub, finding that out means an afternoon of opening projects one by one.</p>
+          <p>That's why I built <b>RepoScout</b>. The name has two parts. A <b>repo</b>, short for repository,
+          is simply a project on GitHub: its code and its history. A <b>scout</b> goes ahead of the group,
+          looks around, and reports back what's out there. That's exactly the job: RepoScout goes through
+          the projects on your topic for you and comes back with one sentence.</p>
           <p><b>Promise:</b> in five minutes you'll know how <b>one search</b> answers that question, and why you can trust the answer.</p>
         </aside>
       </section>
@@ -133,28 +145,33 @@
       </section>
 
       <section>
-        <h2><span class="no">3</span>Why it works: one set of answers, two programs</h2>
+        <h2><span class="no">3</span>Why it works: one answer key, two programs</h2>
         <div class="body">
+          <p class="label">RepoScout exists twice. Both must always give the same answer.</p>
           <div class="fixture">
-            <div class="box">Python CLI<small>checked by pytest</small></div>
-            <div class="box center">tests/fixtures/rules.json<small>the answers, written down once</small>
-              <code>2026-07-28 → "active"<br>2026-07-27 → "slowing"</code></div>
-            <div class="box">Website<small>checked by node --test</small></div>
+            <div class="box">Command line<small>written in Python</small></div>
+            <div class="arrow">checked<br>against<br>→</div>
+            <div class="box center">The answer key<small>tests/fixtures/rules.json</small>
+              <span class="qa">updated 89 days ago → <b class="hot">active</b><br>updated 90 days ago → <b class="slow">slowing</b></span></div>
+            <div class="arrow">checked<br>against<br>←</div>
+            <div class="box">Website<small>written in JavaScript</small></div>
           </div>
           <div class="red">
-            <div>Rule changed in the <b>website only</b> → <b>5</b> JavaScript tests red</div>
-            <div>Rule changed in <b>Python only</b> → <b>3</b> Python tests red</div>
+            <div>Test of the test: I broke a rule <b>on purpose</b> in one program → its tests failed at once.
+              <small>website only: 5 tests red · Python only: 3 tests red</small></div>
           </div>
-          <p class="take">The page can't quietly disagree with the command line.</p>
+          <p class="take">So the website and the command line can't quietly disagree.</p>
         </div>
         <aside class="notes">
-          <p>RepoScout exists twice: a Python program and a web page. The danger with two versions is that
-          they slowly start to disagree, especially when an AI writes much of the code.</p>
-          <p>So I wrote the rules down once, as examples with the right answers, and both versions are tested
-          against the same examples. For instance, the 90-day line: a project updated 89 days ago counts as active,
-          one updated 90 days ago doesn't.</p>
-          <p>To check the safety net itself, I broke a rule on purpose in only one version,
-          and the tests turned red straight away. So I don't have to trust that the two agree. I can prove it.</p>
+          <p>RepoScout comes in two versions: a program you type into a terminal, and the website you just saw.
+          They are two separate pieces of code, written in two different languages, but they must always give the same answer.</p>
+          <p>Think of an exam with an answer key. I wrote one answer key, and both versions are graded against it.
+          One question on it: a project last updated 89 days ago, is it active? Yes. 90 days ago? No, it's slowing.</p>
+          <p>Every time the code changes, both versions take the test again.</p>
+          <p>And to make sure the test really catches mistakes, I gave one version a wrong rule on purpose.
+          It failed straight away.</p>
+          <p>So I don't have to hope the two agree, or blindly trust the AI that wrote much of the code:
+          if they ever disagree, a test tells me.</p>
         </aside>
       </section>
 
@@ -173,7 +190,8 @@
         </div>
         <aside class="notes">
           <p>I believed GitHub's "last pushed" date meant "last change to the code".
-          It doesn't: a push to a side branch also counts.
+          It doesn't: GitHub also moves that date when someone uploads work that never reached the main code,
+          for example a side experiment.
           This project looks active by that date, September, but its real last change was in May.</p>
           <p>So I measured it on fifty real repositories: five of them landed in the wrong group.</p>
           <p>That changed the product: the column is now honestly called "Last Push", and the page says that this is a limit.</p>
@@ -184,16 +202,20 @@
       <section>
         <h2><span class="no">5</span>What's next</h2>
         <div class="body next">
-          <div>Dated reports<small>keep each search as a snapshot, so a topic can be followed over time</small></div>
-          <div>An optional real-commit check<small>for the 5 of 50: slower, so only when asked</small></div>
-          <div>Every dependency locked<small>so a fresh install is exactly the tested one</small></div>
+          <p class="label">Each one fixes a limit of today's version.</p>
+          <div><span class="was">Today a search is a snapshot →</span>Follow a topic over time<small>Save every search with its date: is the topic growing or dying?</small></div>
+          <div><span class="was">The date can mislead (slide 4) →</span>Double-check the doubtful dates<small>Ask GitHub for each project's real last change. Slower, so you switch it on.</small></div>
+          <div><span class="was">A new install may differ →</span>The same install for everyone<small>Lock the exact version of every package RepoScout uses, so it always runs as tested.</small></div>
         </div>
         <aside class="notes">
-          <p>Three next steps.</p>
-          <p>First, keep every search with its date, so you can watch a topic grow or die over months.</p>
-          <p>Second, an optional exact check of the real last change, for those five-in-fifty cases;
-          it's slower, so you'd switch it on only when you need it.</p>
-          <p>Third, lock every software package RepoScout depends on, so every installation is exactly the one I tested.</p>
+          <p>Where it could go next. Three ideas, and each one fixes a limit of today's version.</p>
+          <p>One: right now a search is a snapshot of today. If RepoScout saved each search with its date,
+          you could come back in a few months and see whether a topic is growing or dying.</p>
+          <p>Two: remember the five out of fifty from the last slide, where the date was misleading.
+          RepoScout could ask GitHub for the real last change of every project. That's fifty extra questions to GitHub,
+          so it's slower, which is why it would be an option you switch on.</p>
+          <p>Three: RepoScout is built on other people's software packages. Locking their exact versions means
+          that someone who installs it a year from now gets exactly what I tested, not something that might break.</p>
         </aside>
       </section>
 
